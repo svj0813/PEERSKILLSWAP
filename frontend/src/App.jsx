@@ -13,9 +13,67 @@ const DEPARTMENTS = [
   'MCA / M.Tech'
 ];
 
+
+const DUMMY_MENTORS = [
+  {
+    _id: "675000000000000000000001",
+    name: "Devansh Arora",
+    email: "devansh@reva.edu.in",
+    department: "B.Tech - Computer Science",
+    reputation: 4.9,
+    skillsToTeach: [
+      { skill: "C++", level: "Expert" },
+      { skill: "Data Structures & Algorithms", level: "Advanced" }
+    ]
+  },
+  {
+    _id: "675000000000000000000002",
+    name: "Jagannati Shauryavardhan",
+    email: "shaurya@reva.edu.in",
+    department: "B.Tech - Computer Science",
+    reputation: 5.0,
+    skillsToTeach: [
+      { skill: "Linux & Docker", level: "Expert" },
+      { skill: "C / C++ Systems", level: "Advanced" }
+    ]
+  },
+  {
+    _id: "675000000000000000000003",
+    name: "Abhishek Donkennavavar",
+    email: "abhishek@reva.edu.in",
+    department: "BCA - Computer Applications",
+    reputation: 4.8,
+    skillsToTeach: [
+      { skill: "Full-Stack Web Dev", level: "Advanced" },
+      { skill: "Product Research & UI/UX", level: "Expert" }
+    ]
+  },
+  {
+    _id: "675000000000000000000004",
+    name: "Atul Kumar Mishra",
+    email: "atul@reva.edu.in",
+    department: "B.Com / BBA",
+    reputation: 4.9,
+    skillsToTeach: [
+      { skill: "Pitch Deck & Business Strategy", level: "Expert" },
+      { skill: "Financial Modeling", level: "Advanced" }
+    ]
+  }
+];
+
+const mergeMentors = (list) => {
+  const merged = Array.isArray(list) ? [...list] : [];
+  for (const d of DUMMY_MENTORS) {
+    if (!merged.some(m => m.email === d.email || m.name?.toLowerCase() === d.name.toLowerCase())) {
+      merged.push(d);
+    }
+  }
+  return merged;
+};
+
 export default function App() {
   const [user, setUser] = useState(JSON.parse(localStorage.getItem('user')) || null);
-  const [mentors, setMentors] = useState([]);
+  const [mentors, setMentors] = useState(DUMMY_MENTORS);
   const [sessions, setSessions] = useState([]);
   const [search, setSearch] = useState('');
   const [selectedDept, setSelectedDept] = useState('All');
@@ -44,7 +102,7 @@ export default function App() {
   const loadMentors = async () => {
     try {
       const { data } = await fetchMentors();
-      setMentors(data);
+      setMentors(mergeMentors(data));
     } catch (err) {
       console.error('Failed to load mentors:', err);
     }
