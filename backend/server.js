@@ -10,6 +10,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(require('./middleware/security'));
 
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/mentors', require('./routes/mentorRoutes'));

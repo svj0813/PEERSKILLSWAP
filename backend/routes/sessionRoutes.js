@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Session = require('../models/Session');
 const User = require('../models/User');
-const authMiddleware = require('../middleware/authMiddleware');
+const { protect: authMiddleware } = require('../middleware/authMiddleware');
 
 // Get user sessions
 router.get('/my-sessions', authMiddleware, async (req, res) => {

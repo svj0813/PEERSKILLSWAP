@@ -140,7 +140,7 @@ export default function App() {
     e.preventDefault();
     try {
       const meetingRoom = bookingMode === 'Online' 
-        ? `https://meet.jit.si/PeerSkillSwap-${Date.now()}` 
+        ? `https://meet.jit.si/PeerSkillSwap-${Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, "0")).join("")}` 
         : 'Library 2nd Floor';
 
       await bookSession({
@@ -205,7 +205,7 @@ export default function App() {
           <BookOpen style={{ color: '#2563eb' }} size={28} />
           <div>
             <h1 style={{ margin: 0, fontSize: '20px', color: '#1e293b' }}>Peer Skill Swap</h1>
-            <span style={{ fontSize: '11px', color: '#64748b' }}>University-Wide Mentorship (B.Tech, BCA, B.Sc, B.Com)</span>
+            <span style={{ fontSize: '11px', color: '#64748b' }}>University-Wide Mentorship • 🔒 @reva.edu.in Verified & JWT Protected</span>
           </div>
         </div>
         {user ? (
